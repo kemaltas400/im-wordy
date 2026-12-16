@@ -1,0 +1,10 @@
+{
+  "name": "imwordy",
+  "version": "0.10.3",
+  "private": true,
+  "description": "A Chrome extension for translation and spaced repetition",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:ocr": "node tests/direct-ocr-test.cjs"
+  }
+}

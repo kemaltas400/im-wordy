@@ -1,0 +1,4 @@
+q=4; interval=1; EF=2.50; repetitions=1
+q=4; interval=6; EF=2.50; repetitions=2
+q=4; interval=15; EF=2.50; repetitions=3
+q=1; interval=1; EF=1.96; repetitions=0

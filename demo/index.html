@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I'm Wordy — Canlı demo</title>
+<style>
+:root{color-scheme:light;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#20372f;background:#f4f5ef;--line:#dce3d9;--green:#173b2e}
+*{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}header{position:sticky;top:0;background:#fffefa;border-bottom:1px solid var(--line);z-index:1}header>div{max-width:1120px;margin:auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:750;letter-spacing:-1px;color:var(--green)}.mark{display:block;width:32px;height:32px;flex:none}nav{display:flex;gap:13px;flex-wrap:wrap}nav a{font-size:13px;color:#365a44;text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}main{max-width:1120px;margin:0 auto;padding:30px 24px 50px}.intro{padding:29px 30px;background:var(--green);color:#fffefa;border-radius:18px;margin-bottom:18px}.intro h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1px;line-height:1.15}.intro p{max-width:790px;line-height:1.7;font-size:14px;color:#d9e8da;margin-top:11px}.keys{display:inline-flex;align-items:center;gap:6px;margin-top:17px;font-size:12px;color:#d9e8da}.keys kbd{font-family:inherit;font-size:12px;font-weight:700;padding:5px 8px;border:1px solid #527260;border-radius:5px;color:#eef5ed;background:#315642}.note{color:#54685a;font-size:13px;line-height:1.6;padding:12px 15px;background:#e9efe4;border:1px solid #d8e3d3;border-radius:10px;margin-bottom:18px}section{background:#fffefa;border:1px solid var(--line);border-radius:15px;padding:24px;margin:15px 0;scroll-margin-top:90px}section h2{font-size:20px;letter-spacing:-.3px;color:var(--green);margin-bottom:9px}.hint{font-size:13px;color:#5a6d60;line-height:1.6;margin-bottom:15px}.reading{font-family:Georgia,serif;font-size:clamp(19px,2vw,23px);line-height:1.85;color:#263b30;max-width:920px}.reading p+p{margin-top:11px}.sentence{font-size:clamp(17px,2vw,22px);font-weight:600;line-height:1.65;background:#f1f5ed;padding:15px 17px;border:1px solid #e0e8db;border-radius:10px;margin-top:10px;overflow-wrap:anywhere}.image-box{padding:12px;background:#f1f4ed;border:1px solid var(--line);border-radius:12px}img.comic{display:block;width:100%;height:auto;border-radius:8px}footer{font-size:12px;text-align:center;color:#637467;line-height:1.6;padding:8px 0}::selection{background:#d9eeb0;color:#173b2e}@media(max-width:660px){header>div{align-items:flex-start;flex-direction:column;gap:10px;padding:12px 15px}main{padding:20px 13px 30px}.intro{padding:23px 19px}section{padding:17px;scroll-margin-top:112px}nav{gap:12px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><img class="mark" src="wordy48.png" alt="">i'm wordy.</div><nav aria-label="Demo bölümleri"><a href="#metin">Metin</a><a href="#cumle">Kelime önerileri</a><a href="#gorsel">Görsel</a></nav></div></header>
+<main>
+<div class="intro"><h1>I'm Wordy canlı demo</h1><p>Okurken keşfet, bağlamını anla ve bilmediğin kelimeleri kendi çalışma kasana ekle.</p><div class="keys"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></div></div>
+<p class="note">Bu yerel demo sayfasını kullanmak için Chrome uzantı ayrıntılarında “Dosya URL'lerine erişime izin ver” seçeneğini aç.</p>
+<section id="metin">
+<h2>Metinden kelime seç</h2><p class="hint">Paragraftaki <strong>curious</strong> kelimesini seç ve kısayola bas. Türkçe anlam ve örnek cümle ile kasaya kayıt oluşmalı.</p>
+<div class="reading" lang="en"><p>Every journey starts with a curious mind. It takes courage to explore the unknown. Sometimes we struggle, but we must persist. Remember that every mistake is a chance to learn.</p><p>She glanced at the mysterious letter and tried to discover the truth. She felt anxious, but she decided to stay calm.</p></div>
+</section>
+<section id="cumle">
+<h2>Bağlam içinde öğren</h2><p class="hint">Bir cümleyi tamamen seç. Tam çeviriden sonra Kelimeler sekmesinde İngilizce sözcüklerle Türkçe anlamlarını gör. Fiil çekimleri sekmesinden V1/V2/V3 bilgilerine ulaş. “surrender” için teslim olmak ve surrender/surrendered/surrendered örneğini dene.</p>
+<p class="sentence" lang="en">I have a pencil.</p><p class="sentence" lang="en">She gave up her old habits.</p><p class="sentence" lang="en">She has written a letter and can send it tomorrow.</p><p class="sentence" lang="en">I intend to inform you that I will surrender.</p><p class="sentence" lang="en">Despite the challenges, they managed to accomplish their goal.</p>
+</section>
+<section id="gorsel">
+<h2>Görselden çevir</h2><p class="hint">Metin seçimi yokken kısayola bas. Konuşma balonundaki CURIOUS veya TRUTH kelimesinin çevresini sürükle.</p>
+<div class="image-box"><img class="comic" src="comic-test.png" alt="Özgün test görseli: Stay curious. We must find the truth!"></div>
+<p class="hint" style="margin-top:16px">Küçük konuşma balonu testi: üç satırın tamamını seç. Beklenen metin: MAGICIANS KEEP A SECRET IN THEIR POCKETS.</p>
+<div class="image-box"><img src="comic-small.png" width="480" height="260" style="max-width:100%;height:auto;display:block" alt="Özgün küçük konuşma balonu OCR testi"></div>
+</section>
+<footer>I'm Wordy · Özgün test metinleri ve çizgi roman paneli · v0.10.3</footer>
+</main>
+</body>
+</html>

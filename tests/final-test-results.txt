@@ -1,0 +1,171 @@
+✔ activity tracks distinct cards per local calendar day, not attempts (40.778236ms)
+✔ practice can count toward goal without changing SM-2 fields (5.071162ms)
+✔ legacy cards only contribute their actual latest recorded review, no invented history (4.016863ms)
+✔ weekly chart has exactly 7 local days; streak includes yesterday until gap (8.856692ms)
+✔ default goal and integer range validation (0.347422ms)
+✔ background: local lookup without network and example (4.404615ms)
+✔ background: unknown word requires consent or manual entry (0.618819ms)
+✔ background: explicit consent + mock online results (1.725171ms)
+✔ background: sequential saves deduplicate, edit review and delete (2.894828ms)
+✔ background: rejects empty meaning (0.354753ms)
+✔ background: "million people" translates without creating a flashcard (1.466572ms)
+✔ background: opt-in plus long online sentence is not cut to 180 chars (2.82311ms)
+✔ background: screenshot word "different" immediately returns translation and example with no network (0.310065ms)
+✔ background: new installation automatically queries remote provider for unknown word (0.972581ms)
+✔ background: explicit offline-only setting prevents outgoing requests (0.805079ms)
+✔ background: saved custom word can be reused offline (0.535504ms)
+✔ background: translation works without dictionary provider permission (0.654663ms)
+✔ background: Chrome is first provider even for a curated word and never calls cloud on native success (0.857378ms)
+✔ background: native Chrome sentence translation stays outside the flashcard save path (0.447862ms)
+✔ background: native failure retains explicit local fallback and setup control (0.430327ms)
+✔ sentence analysis without setup is honestly basic; noun phrase has no sentence UI (1.252561ms)
+✔ Gemini sentence result is returned without saving cards; clicked contextual word alone is saved with source sentence (2.718052ms)
+✔ noun suggestion without gloss can use existing dictionary (0.429626ms)
+✔ scheduled practice records once per day, retry queue never must call review for a repeated card (0.670266ms)
+✔ background: dashboard deep links are restricted to the four internal pages (0.362294ms)
+✔ background: native and sentence model readiness markers are independent (0.187983ms)
+✔ verb forms: sentence suggestions include auxiliary, noun and main verb; only clicked term is stored with validated forms (1.404489ms)
+✔ standalone verb form in lookup and saving is local, adds metadata to duplicate without creating another card (0.598799ms)
+✔ directly selected short phrasal verb also returns forms without waiting for AI (0.469735ms)
+✔ meaning previews translate verb infinitives, reuse exact meaning on explicit save and do not pre-save cards (1.089557ms)
+✔ OCR AI review is optional, text-only and does not save cards (0.93865ms)
+✔ background: fresh installation creates 50 ready demo cards, but update does not refill a cleared vault (2.024271ms)
+✔ background: add-demo-cards merges once and never replaces the learner’s own translation (1.446472ms)
+✔ new card immediately due and ease 2.5 (2.397481ms)
+✔ first successful recall interval is 1 day (0.615425ms)
+✔ second successful recall interval is 6 days (0.224708ms)
+✔ third recall multiplies 6 by ease (0.251177ms)
+✔ failed recall resets repetition count and due date (0.181212ms)
+✔ ease never below 1.3 (0.224187ms)
+✔ quality 5 increases ease (0.129925ms)
+✔ reject invalid rating (0.409054ms)
+✔ due queue omits future cards (0.238558ms)
+✔ duplicate check ignores capitalization (0.527232ms)
+✔ multiple choice correct option present, unique (0.461043ms)
+✔ flashcard fallback with too few distractors (0.149164ms)
+✔ accuracy based on recall results, not guessed study gains (0.263096ms)
+✔ local dictionary lookup handles OCR uppercase and punctuation (0.209635ms)
+✔ dictionary complete entries and unknown returns null (0.290196ms)
+✔ dashboard: typing, missed retry, summary, goal, practice and flashcard fallback wiring (76.703653ms)
+✔ dashboard: small deck transparently falls back from multiple choice to flashcard (10.651817ms)
+✔ dashboard: direct vault link, live search empty state, reset filters, model setting status (5.23999ms)
+✔ dashboard: empty homepage has no invented example card; hero routes to vault (4.053969ms)
+✔ vault shows and searches verb forms; review reveals forms only after answering (5.87253ms)
+✔ dashboard: sample button fills the vault with labeled demo cards and reports actual additions (14.769071ms)
+✔ demo deck: 50 unique, complete, immediately due cards without fabricated learning activity (4.765147ms)
+✔ demo deck: existing words and their different translations or review data are never overwritten or duplicated (1.812683ms)
+✔ demo deck: all 50 questions support 4-option recall and normal review modes (42.753973ms)
+✔ no setup: no Chrome document started automatically (3.54244ms)
+✔ ready: use offscreen Chrome model and reuse document (1.507805ms)
+✔ visible setup page provides same native model when offscreen unavailable (0.361072ms)
+✔ both unavailable: explicit fallback metadata (0.57264ms)
+✔ setup invokes the native create API synchronously in the click path, with EN→TR (3.198925ms)
+✔ offscreen/native translator initialization requires readiness marker (0.996046ms)
+✔ input quota splitting preserves all words and combines translations (0.77915ms)
+✔ unavailable API is detected and fails explicitly (0.323576ms)
+✔ rejected and synchronously failing create can be retried (0.463997ms)
+✔ empty translation is rejected, not passed to card storage (0.420432ms)
+✔ OCR alternative suggestion preserves source interruption and is not a verified reading (2.422568ms)
+✔ small OCR typo edits are only suggestions; completing a sentence or changing number is rejected (1.662377ms)
+✔ real adapter uses English structured correction schema and destroys the session, no auto-download (1.345581ms)
+✔ header drag moves the popup, not the text body; release ends drag (6.928627ms)
+✔ loading to translation preserves placement and an in-progress drag (10.535673ms)
+✔ clamps drag to each viewport edge and readjusts on resize and content growth (3.150272ms)
+✔ close button is not a drag handle; fresh activation restores anchor position (2.238161ms)
+✔ non-primary buttons, other pointers and cancel cannot continue a drag (2.358402ms)
+✔ OCR progress refresh, OCR result and translation preserve dragged position (5.620462ms)
+✔ word card editing preserves position and close remains functional (3.565105ms)
+✔ direct text translation does not display an invented confidence score (2.665874ms)
+✔ sentence shows full translation and only noun chips, no grammar or all-words switch (6.153072ms)
+✔ noun phrase does not display sentence-only suggestions (2.711853ms)
+✔ AI unavailable shows setup but no indiscriminate word list (2.072523ms)
+✔ AI returns no noun: translation stays and empty suggestions disappear (2.105082ms)
+✔ compact word result retains provider, native setup action and essential card controls (2.82322ms)
+✔ compact undo action still removes the newly saved card (2.471512ms)
+✔ image under text layer goes straight to OCR, not the partial web text (3.172375ms)
+✔ web text remains fast and user can force raster OCR on the same region (3.23653ms)
+✔ suspected missing OCR lines open correction instead of silently translating (2.855178ms)
+✔ standalone verb forms are available in collapsed disclosure (3.590332ms)
+✔ sentence shows meanings by default and only verbs in a separate forms tab (2.23674ms)
+✔ low-confidence OCR suggestion never replaces original until user applies it (2.797316ms)
+✔ toolbar: real card counts, independent model indicators and direct navigation (7.493254ms)
+✔ toolbar: failed capture is visible and does not close popup; user can retry (1.655958ms)
+✔ toolbar has an explicit intrinsic width and no large promotional area (0.349475ms)
+✔ PNG decode and encode preserve grayscale pixel values (103.823285ms)
+OCR phrase: {
+  text: 'million people',
+  confidence: 95,
+  lines: 1,
+  method: 'ocr',
+  reviewRecommended: false
+}
+✔ real bundled WASM reads a phrase selected from a full page screenshot (308.701727ms)
+OCR sentence: {
+  text: 'Every journey starts with a curious mind.',
+  confidence: 95,
+  lines: 2,
+  method: 'ocr',
+  reviewRecommended: false
+}
+✔ real bundled WASM reads a multi-line comic speech bubble (645.976499ms)
+✔ reject malformed screenshot (0.776196ms)
+Small comic: {
+  text: 'MAGICIANS KEEP A SECRET IN THEIR POCKETS.',
+  confidence: 93,
+  lines: 3,
+  method: 'ocr',
+  reviewRecommended: false
+}
+✔ bundled OCR reads small three-line stylized white comic balloon (396.907936ms)
+Inverted comic: {
+  text: 'MAGICIANS KEEP A SECRET IN THEIR POCKETS.',
+  confidence: 94,
+  lines: 3,
+  method: 'ocr',
+  reviewRecommended: false
+}
+✔ bundled OCR reads inverted three-line lettering (542.626029ms)
+✔ ranking does not prefer a high-confidence two-word fragment over complete multiline result (0.364187ms)
+Very small comic: {
+  text: 'MAGICIANS KEEP A SECRET iN THEIR POCKETS,',
+  confidence: 83,
+  lines: 3,
+  method: 'ocr',
+  reviewRecommended: false
+}
+✔ very small speech balloon (roughly 8 px letters) stays in reading order (344.888584ms)
+✔ AI noun-only JSON returns pencil, not articles, pronouns or auxiliaries (3.396121ms)
+✔ literal noun phrases, inflections and source capitalization are preserved (0.284408ms)
+✔ AI can classify a noun phrase as not a sentence and sentences without nouns have no guesses (0.23292ms)
+✔ malformed AI response is rejected and unavailable AI does not show all words (2.455207ms)
+✔ real adapter requests English-only structured output, destroys each session (1.03834ms)
+✔ explicit setup invokes create synchronously and receives model progress (0.636056ms)
+✔ without user setup model download is not triggered automatically (0.506731ms)
+✔ unavailable model and oversized selection reject instead of inventing analysis (0.406731ms)
+✔ scheduled session includes only due cards, honors length and mode (2.054055ms)
+✔ practice includes future cards, difficult scope prioritizes historical lapses (0.33251ms)
+✔ wrong answer returns at end, recovery cannot inflate first-attempt accuracy (0.370075ms)
+✔ second failure is bounded, even with a one-card deck (0.169865ms)
+✔ typing supports case, punctuation, whitespace and curly apostrophes without fuzzy false positives (0.404568ms)
+✔ choice avoids alternate sense of the same headword and falls back if fewer than 3 distinct distractors (0.626491ms)
+✔ session question state resets on advance and unfinished retry remains measurable (0.470066ms)
+✔ word auto-save classification (1.583358ms)
+✔ short phrase optional saving (1.314734ms)
+✔ sentence no auto-saving or optional saving (0.261263ms)
+✔ long sentence split does not discard words (3.651745ms)
+✔ irregular and auxiliary verbs resolve from base, past, participle and inflection (1.919122ms)
+✔ regular spellings and phrasal verbs use the same particle throughout (0.214212ms)
+✔ modal verbs have no fabricated ordinary V2/V3 (0.309815ms)
+✔ ambiguous surface uses provided contextual lemma, known data overrides incorrect AI forms (0.268173ms)
+✔ unknown regular AI verbs validate against actual surface and plausible regular spelling; no invented irregular forms (0.309856ms)
+✔ AI picks noun, main, auxiliary and modal verbs without grammar roles; filters pronouns and articles (1.860745ms)
+✔ card forms are optional, survive scheduling and can be exported as JSON (1.060613ms)
+✔ inform and surrender have complete regular forms even when AI provides no forms (0.165239ms)
+ℹ tests 128
+ℹ suites 0
+ℹ pass 128
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4854.541359

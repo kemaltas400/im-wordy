@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "I'm Wordy — Read. Learn. Remember.",
+  "short_name": "I'm Wordy",
+  "version": "0.10.3",
+  "description": "Chrome’un cihaz içi çeviri modeliyle İngilizce kelime, ifade ve cümleleri çevir; kelimeleri kaydet ve aralıklı tekrar yap.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "I'm Wordy",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/wordy16.png",
+      "32": "icons/wordy32.png",
+      "48": "icons/wordy48.png",
+      "128": "icons/wordy128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/wordy16.png",
+    "32": "icons/wordy32.png",
+    "48": "icons/wordy48.png",
+    "128": "icons/wordy128.png"
+  },
+  "commands": {
+    "capture-word": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Kelime veya ekran bölgesi seç"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "host_permissions": [
+    "https://api.mymemory.translated.net/*",
+    "https://api.dictionaryapi.dev/*"
+  ]
+}

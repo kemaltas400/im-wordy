@@ -1,0 +1,11 @@
+PASS | abandon | ABANDON | confidence 96
+PASS | achieve | ACHIEVE | confidence 96
+PASS | courage | COURAGE | confidence 96
+PASS | curious | CURIOUS | confidence 96
+PASS | forgive | FORGIVE | confidence 96
+PASS | glance | GLANCE | confidence 96
+PASS | mysterious | MYSTERIOUS | confidence 96
+PASS | struggle | STRUGGLE | confidence 96
+PASS | wander | WANDER | confidence 96
+PASS | whisper | WHISPER | confidence 96
+Direct bundled WASM exact match: 10/10

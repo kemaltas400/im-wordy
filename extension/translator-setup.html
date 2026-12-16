@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I'm Wordy — Chrome çeviri modeli</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="translator-setup.css"></head>
+<body><main class="setup-shell"><header class="setup-brand"><img src="icons/wordy48.png" alt=""><div><strong>i'm wordy.</strong><small>ÇEVİRİ MODELİ</small></div></header>
+<section class="setup-card"><p class="eyebrow">CİHAZ ÜZERİNDE ÇEVİRİ</p><h1>Chrome çevirisini hazırla</h1><p class="setup-lead">İngilizce → Türkçe dil modeli Chrome tarafından bir kez indirilir. Hazır olduğunda seçtiğin kelime ve cümleler doğrudan cihazında çevrilir.</p>
+<div class="setup-language"><div><small>Kaynak dil</small><strong>İngilizce</strong></div><span>→</span><div><small>Hedef dil</small><strong>Türkçe</strong></div></div>
+<div id="status" class="setup-status" aria-live="polite">Tarayıcı desteği kontrol ediliyor…</div>
+<div id="downloadWrap" hidden><progress id="download" max="100" value="0"></progress><p id="downloadText" class="setup-muted"></p></div>
+<button id="installModel" class="btn primary setup-action" disabled>Modeli hazırla</button>
+<button id="backgroundTest" class="btn subtle setup-action" hidden>Arka plan bağlantısını kontrol et</button>
+<div id="testResult" class="setup-example" hidden><p class="eyebrow">GERÇEK MODEL TESTİ</p><p id="sourceText"></p><strong id="translatedText"></strong></div>
+<div id="done" class="setup-done" hidden></div>
+<p class="setup-muted">İlk kurulumda internet bağlantısı ve yeterli disk alanı gerekebilir. Model hazır olana kadar bu sekmeyi kapatma.</p>
+</section><footer><a href="dashboard.html" target="_blank" rel="noopener">Kelime kasasına dön</a> · I'm Wordy v0.10.3</footer></main><script type="module" src="translator-setup.js"></script></body></html>

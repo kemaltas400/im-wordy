@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr" class="toolbar-page">
+<head><meta charset="utf-8"><title>I'm Wordy</title><link rel="stylesheet" href="style.css"></head>
+<body class="popup">
+  <header class="popup-header">
+    <div class="logo"><img src="icons/wordy48.png" alt=""><div>i'm wordy.</div></div>
+    <button id="settingsBtn" class="icon-btn" aria-label="Ayarlar" title="Ayarlar">⚙</button>
+  </header>
+  <button id="captureBtn" class="btn primary capture-primary"><span aria-hidden="true">⌖</span> Metin veya görsel seç</button>
+  <div class="popup-shortcut"><span>Hızlı seçim</span><div class="key-row" aria-label="Alt Shift F"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>F</kbd></div></div>
+  <nav class="popup-shortcuts" aria-label="Kelime çalışma alanı">
+    <button id="dashboardBtn" class="quick-link"><span class="quick-icon" aria-hidden="true">▤</span><span>Kelime kasam</span><span class="quick-count"><b id="total">—</b></span><span class="quick-arrow" aria-hidden="true">›</span></button>
+    <button id="reviewBtn" class="quick-link"><span class="quick-icon" aria-hidden="true">↻</span><span>Tekrar yap</span><span class="quick-count due-count"><b id="due">—</b> hazır</span><span class="quick-arrow" aria-hidden="true">›</span></button>
+  </nav>
+  <div class="popup-models" aria-label="Model kurulumu">
+    <button id="nativeBtn" class="model-link"><span id="nativeDot" class="model-dot" aria-hidden="true"></span><span>Chrome çevirisi</span><small id="nativeLabel">Kontrol ediliyor…</small></button>
+    <button id="sentenceBtn" class="model-link"><span id="sentenceDot" class="model-dot" aria-hidden="true"></span><span>AI kelime önerileri</span><small id="sentenceLabel">Kontrol ediliyor…</small></button>
+  </div>
+  <div id="error" class="popup-error" role="alert" hidden></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>I'm Wordy | Kelime çalışma alanı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><img src="icons/wordy48.png" alt=""><div>i'm wordy.<span>read · learn · remember</span></div></div>
+      <nav aria-label="Ana gezinme">
+        <button class="nav active" data-view="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Genel bakış</span></button>
+        <button class="nav" data-view="vault"><span class="nav-icon" aria-hidden="true">▤</span><span>Kelime kasası</span><span id="navCount" class="count">0</span></button>
+        <button class="nav" data-view="review"><span class="nav-icon" aria-hidden="true">↻</span><span>Tekrar yap</span></button>
+        <button class="nav" data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Ayarlar</span></button>
+      </nav>
+      <div class="sidebottom">
+        <div class="shortcut">
+          <strong>Hızlı seçim</strong>
+          <div class="key-row"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>F</kbd></div>
+          <p>Metin veya görsel seç.</p>
+        </div>
+        <div class="side-footer"><span class="local-dot" aria-hidden="true"></span><span>Kelime kasası bu cihazda</span><small class="version">v0.10.3</small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="header">
+        <h1 id="pageTitle">Genel bakış</h1>
+        <button id="addBtn" class="btn primary">＋ Kelime ekle</button>
+      </header>
+      <div id="toast" class="toast" role="status" hidden></div>
+
+      <section id="home" class="view" aria-labelledby="pageTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <h2 id="heroTitle">İlk kelimeni keşfet.</h2>
+            <p id="heroDescription">Okurken seçtiğin kelimeler burada birikir.</p>
+          </div>
+          <button id="heroReview" class="btn primary">Kelime kasasına git →</button>
+        </div>
+        <div class="metrics" aria-label="Öğrenme istatistikleri">
+          <div class="metric"><p>Toplam kelime</p><strong id="metricTotal">—</strong></div>
+          <div class="metric"><p>Bugün tekrar</p><strong id="metricDue">—</strong></div>
+          <div class="metric"><p title="SM-2 ilerleme ölçütü: 3 ardışık başarılı tekrar ve en az 7 günlük aralık">Öğrenilenler</p><strong id="metricLearned">—</strong></div>
+          <div class="metric"><p title="Planlı tekrarların ilk yanıtları">Hatırlama oranı</p><strong id="metricAccuracy">—</strong></div>
+        </div>
+
+        <div class="activity-grid">
+          <section class="activity-card" aria-labelledby="goalTitle">
+            <div class="activity-head"><h2 id="goalTitle">Günlük hedef</h2><label class="goal-control">Hedef <input id="dailyGoal" type="number" min="1" max="100" value="10" aria-label="Günlük kart hedefi"></label></div>
+            <div class="goal-count"><strong id="dailyDone">0</strong><span id="dailyTarget">/ 10 kart</span></div>
+            <div class="goal-track" id="goalTrack" role="progressbar" aria-label="Günlük çalışma hedefi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="goalFill"></div></div>
+            <p id="goalMessage" class="activity-note">Bugün çalıştığın farklı kart sayısı.</p>
+          </section>
+          <section class="activity-card" aria-labelledby="weekTitle">
+            <div class="activity-head"><h2 id="weekTitle">Son 7 gün</h2><span class="streak-chip" id="streakCount">0 gün seri</span></div>
+            <div class="week-chart" id="weekChart" aria-label="Günlük çalışılan farklı kartlar"></div>
+            <p class="activity-note">Her gün çalışılan farklı kartlar</p>
+          </section>
+        </div>
+        <div class="section-head"><h2>Son eklenenler</h2><button id="allWords" class="btn subtle">Tüm kelimeler →</button></div>
+        <div id="recent" class="listbox"></div>
+      </section>
+
+      <section id="vault" class="view" hidden aria-labelledby="pageTitle">
+        <div class="vault-tools">
+          <div class="searchbar">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Kelime veya anlam ara…" aria-label="Kelime ara">
+            <select id="filter" aria-label="Kelime filtresi">
+              <option value="all">Tümü</option>
+              <option value="due">Tekrar zamanı gelenler</option>
+              <option value="learned">Öğrenilenler</option>
+              <option value="difficult">Zorlandıklarım</option>
+            </select>
+          </div>
+          <button id="exportBtn" class="btn subtle">Dışa aktar (.json)</button>
+        </div>
+        <div class="vault-meta"><p id="vaultResults" aria-live="polite">0 kart</p><button id="clearFilters" class="text-button" hidden>Filtreleri temizle</button></div>
+        <div id="vaultList" class="listbox"></div>
+      </section>
+
+      <section id="review" class="view" hidden aria-labelledby="pageTitle">
+        <div class="review-top">
+          <p>Zamanı gelen kartlarla ya da kendi seçtiğin modda çalış.</p>
+          <div class="pill" id="reviewCount">0 kart hazır</div>
+        </div>
+        <div id="reviewArea"></div>
+        <div class="review-tip">SM-2 planını ilk yanıt belirler. Yanlış kartlar oturumun sonunda yeniden sorulur.</div>
+      </section>
+
+      <section id="settings" class="view" hidden aria-labelledby="pageTitle">
+        <div class="settings-heading"><h2>Çeviri ve AI</h2><p>Yerleşik Chrome modellerini ayrı ayrı yönet.</p></div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>Chrome cihaz içi çeviri</h3>
+            <p>İngilizce kelimeleri, ifadeleri ve cümleleri Türkçeye çeviren ana sağlayıcı.</p>
+            <div class="setting-row"><div><strong>Model durumu</strong><small id="nativeStatus">Kontrol ediliyor…</small></div><button class="btn primary" id="nativeSetup">Modeli hazırla</button></div>
+          </div>
+          <div class="settings-card">
+            <h3>AI kelime önerileri</h3>
+            <p>Gemini Nano cümledeki isimleri, ana ve yardımcı fiilleri belirler.</p>
+            <div class="setting-row"><div><strong>Model durumu</strong><small id="sentenceStatus">Kontrol ediliyor…</small></div><button class="btn primary" id="sentenceSetup">Modeli hazırla</button></div>
+          </div>
+          <div class="settings-card wide">
+            <h3>Yedek çeviri sağlayıcıları</h3>
+            <p>Chrome kullanılamadığında I'm Wordy yerel sözlüğü kullanabilir. İzin verdiğinde MyMemory ve Free Dictionary API'ye yalnızca seçilen metin gönderilebilir; görseller gönderilmez.</p>
+            <div class="setting-row"><div><strong>Çevrimiçi yedek çeviri</strong><small id="onlineStatus">Kontrol ediliyor…</small></div><button class="btn primary" id="onlineToggle">Etkinleştir</button></div>
+            <p class="muted">Üçüncü taraf hizmetlerinin kota ve doğruluk sınırları olabilir.</p>
+          </div>
+        </div>
+        <div class="settings-heading"><h2>Öğrenme</h2></div>
+        <div class="settings-card">
+          <h3>SM-2 aralıklı tekrar</h3>
+          <p>İlk başarılı tekrarlar 1 ve 6 gün, sonraki aralık önceki aralık × kolaylık katsayısıdır. Başarısız ilk cevap bir güne döner. Aynı oturumdaki ek alıştırma bu planı değiştirmez.</p>
+          <p class="muted">Öğrenilen kart göstergesi: en az üç ardışık başarılı tekrar ve en az 7 günlük aralık. Bilimsel öğrenme başarısı ölçümü değildir.</p>
+        </div>
+        <div class="settings-heading"><h2>Kısayol ve veri</h2></div>
+        <div class="settings-card">
+          <h3>Klavye kısayolu</h3>
+          <p>Kısayolu Chrome'un <code>chrome://extensions/shortcuts</code> ekranından değiştirebilirsin.</p>
+          <div class="key-row"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>F</kbd></div>
+        </div>
+        <div class="settings-card">
+          <h3>Kelime kasası</h3>
+          <p>Kartların ve çalışma kayıtların bu tarayıcı profilinde saklanır. Test için 50 örnek kelimeyi ekleyebilirsin; mevcut kelimeler ve öğrenme ilerlemesi korunur. Kartlarını kasadan dışa aktarabilirsin.</p>
+          <div class="settings-actions"><button class="btn subtle" id="sampleBtn">50 örnek kart ekle</button><button class="btn danger" id="clearBtn">Tüm kartları sil</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialog">
+    <form id="cardForm">
+      <div class="dialog-head"><h2 id="dialogTitle">Kelime ekle</h2><button type="button" class="icon-btn" id="closeDialog" aria-label="Kapat">×</button></div>
+      <label>İngilizce kelime<input id="formWord" required maxlength="180" placeholder="Örn. curious"></label>
+      <label>Türkçe anlam<input id="formMeaning" required maxlength="180" placeholder="meraklı"></label>
+      <label>Örnek cümle<textarea id="formExample" maxlength="180" rows="2" placeholder="The child was curious about space."></textarea></label>
+      <details id="formVerbDetails" class="form-verb-details">
+        <summary>Fiil çekimleri (isteğe bağlı)</summary>
+        <div class="form-verb-grid"><label>V1<input id="formV1" maxlength="60" placeholder="go"></label><label>V2<input id="formV2" maxlength="60" placeholder="went"></label><label>V3<input id="formV3" maxlength="60" placeholder="gone"></label></div>
+        <label class="modal-check"><input id="formModal" type="checkbox"> Modal fiil (V2/V3 yok)</label>
+      </details>
+      <p id="formError" class="error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="cancelDialog" class="btn subtle">İptal</button><button class="btn primary" type="submit">Kaydet</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

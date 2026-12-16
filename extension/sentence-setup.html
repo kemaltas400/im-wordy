@@ -1,0 +1,11 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I'm Wordy — AI kelime önerileri</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="translator-setup.css"></head>
+<body><main class="setup-shell"><header class="setup-brand"><img src="icons/wordy48.png" alt=""><div><strong>i'm wordy.</strong><small> AI KELİME ÖNERİLERİ</small></div></header>
+<section class="setup-card"><h1>AI kelime önerilerini hazırla</h1><p class="setup-lead">Chrome Prompt API, Gemini Nano modelini kullanarak İngilizce cümlelerde isim ve fiilleri belirler; fiillerin V1, V2 ve V3 biçimlerini sunar. Ayrı API anahtarı gerekmez; model cihazında çalışır.</p>
+<div id="status" class="setup-status" aria-live="polite">Cihaz desteği kontrol ediliyor…</div>
+<div id="downloadWrap" hidden><progress id="download" max="100" value="0"></progress><p id="downloadText" class="setup-muted"></p></div>
+<button id="installModel" class="btn primary setup-action" disabled>AI modelini hazırla</button>
+<button id="backgroundTest" class="btn subtle setup-action" hidden>Arka plan bağlantısını tekrar dene</button>
+<div id="testResult" class="setup-example" hidden><p class="eyebrow">MODEL TESTİ</p><p>I have a pencil.</p><strong id="result"></strong></div>
+<div id="done" class="setup-done" hidden></div>
+<p class="setup-muted">İlk indirme disk alanı ve internet bağlantısı gerektirir. Cihaz desteklemiyorsa normal çeviri ve tek kelime seçimi çalışmaya devam eder.</p>
+</section><footer><a href="dashboard.html" target="_blank" rel="noopener">Kelime kasasına dön</a> · I'm Wordy v0.10.3</footer></main><script type="module" src="sentence-setup.js"></script></body></html>
